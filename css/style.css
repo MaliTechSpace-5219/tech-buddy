@@ -1,12 +1,15 @@
 :root {
-  --bg: #0b0f14;
-  --surface: #121821;
-  --surface-2: #18212d;
-  --border: #253142;
-  --text: #eef3f8;
-  --muted: #9aa8b8;
-  --accent: #39e58c;
-  --accent-ink: #07120c;
+  --bg: linear-gradient(180deg, #4b6b84 0%, #7d96aa 45%, #e8e1d5 100%);
+  --bg-solid: #5d7b93;
+  --surface: rgba(247, 244, 238, 0.92);
+  --surface-2: #e8e1d5;
+  --border: #c5ced4;
+  --text: #16232e;
+  --muted: #475d6e;
+  --accent: #3f627d;
+  --accent-ink: #f7f4ee;
+  --vivid-orange: #ff6b1a;
+  --vivid-orange-dark: #e05308;
   --warn: #f5b942;
   --radius: 12px;
 }
@@ -19,7 +22,8 @@
 
 body {
   font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  background: var(--bg);
+  background: var(--bg), var(--bg-solid);
+  background-attachment: fixed;
   color: var(--text);
   line-height: 1.55;
   min-height: 100vh;
@@ -42,7 +46,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(11, 15, 20, 0.9);
+  background: rgba(232, 225, 213, 0.88);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -88,6 +92,11 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.08s ease;
 }
 
 .nav-btn:hover {
@@ -99,6 +108,14 @@ body {
   color: var(--text);
   background: var(--surface-2);
   border-color: var(--border);
+}
+
+.nav-btn:active,
+.nav-btn.is-pressed {
+  background: var(--vivid-orange);
+  border-color: var(--vivid-orange-dark);
+  color: #ffffff;
+  transform: scale(0.97);
 }
 
 .badge-count,
@@ -194,6 +211,11 @@ body {
   border-radius: 999px;
   cursor: pointer;
   font-size: 0.88rem;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.08s ease;
 }
 
 .chip:hover {
@@ -205,6 +227,16 @@ body {
   color: var(--accent-ink);
   border-color: var(--accent);
   font-weight: 600;
+}
+
+.chip:active,
+.chip.is-pressed,
+.chip.active:active,
+.chip.active.is-pressed {
+  background: var(--vivid-orange);
+  border-color: var(--vivid-orange-dark);
+  color: #ffffff;
+  transform: scale(0.97);
 }
 
 /* Grid & Cards */
@@ -268,10 +300,23 @@ body {
   cursor: pointer;
   font-size: 0.88rem;
   font-weight: 500;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.08s ease;
 }
 
 .btn:hover {
   border-color: var(--muted);
+}
+
+.btn:active,
+.btn.is-pressed {
+  background: var(--vivid-orange);
+  border-color: var(--vivid-orange-dark);
+  color: #ffffff;
+  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -281,14 +326,27 @@ body {
   font-weight: 600;
 }
 
+.btn-primary:hover {
+  background: #325068;
+  border-color: #325068;
+}
+
+.btn-primary:active,
+.btn-primary.is-pressed {
+  background: var(--vivid-orange);
+  border-color: var(--vivid-orange-dark);
+  color: #ffffff;
+}
+
 .btn-ghost {
   background: transparent;
 }
 
 .btn-reserved {
-  background: rgba(57, 229, 140, 0.14);
-  border-color: var(--accent);
-  color: var(--accent);
+  background: rgba(255, 107, 26, 0.14);
+  border-color: var(--vivid-orange);
+  color: #b84204;
+  font-weight: 600;
 }
 
 /* Profile */

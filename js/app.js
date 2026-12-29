@@ -233,6 +233,13 @@ function renderAll() {
 }
 
 /* Event Listeners */
+document.addEventListener("pointerdown", (e) => {
+  const control = e.target.closest("button, .chip, .nav-btn");
+  if (!control) return;
+  control.classList.add("is-pressed");
+  window.setTimeout(() => control.classList.remove("is-pressed"), 180);
+});
+
 document.addEventListener("click", (e) => {
   const navBtn = e.target.closest("[data-view]");
   if (navBtn) {
