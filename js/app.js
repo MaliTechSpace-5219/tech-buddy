@@ -2,8 +2,7 @@ const STORAGE_KEY = "tech_buddy_state_v1";
 
 const DEFAULT_STATE = {
   interests: ["AI & Data", "Fintech", "Software Dev"],
-  savedIds: [],
-  reservedIds: []
+  savedIds: []
 };
 
 function loadState() {
@@ -13,8 +12,7 @@ function loadState() {
     const parsed = JSON.parse(raw);
     return {
       interests: Array.isArray(parsed.interests) ? parsed.interests : DEFAULT_STATE.interests,
-      savedIds: Array.isArray(parsed.savedIds) ? parsed.savedIds : [],
-      reservedIds: Array.isArray(parsed.reservedIds) ? parsed.reservedIds : []
+      savedIds: Array.isArray(parsed.savedIds) ? parsed.savedIds : []
     };
   } catch {
     return structuredClone(DEFAULT_STATE);
@@ -42,7 +40,6 @@ function showToast(message) {
 function updateBadges() {
   document.getElementById("saved-count-badge").textContent = state.savedIds.length;
   document.getElementById("saved-count").textContent = state.savedIds.length;
-  document.getElementById("reserved-count").textContent = state.reservedIds.length;
 }
 
 /* Navigation */
@@ -87,16 +84,8 @@ function renderNewsFeed() {
 }
 
 /* Opportunity Card Builder */
-function renderOpportunityCard(opp, options = {}) {
+function renderOpportunityCard(opp) {
   const isSaved = state.savedIds.includes(opp.id);
-  const isReserved = state.reservedIds.includes(opp.id);
-  const canReserve = opp.type === "hackathon" || opp.type === "seminar";
-
-  const reserveLabel = isReserved
-    ? "Reserved ✓"
-    : opp.type === "hackathon"
-      ? "Reserve Spot"
-      : "RSVP Event";
 
   return `
     <article class="card">
@@ -108,21 +97,17 @@ function renderOpportunityCard(opp, options = {}) {
       <p class="muted"><strong>${opp.org}</strong> · ${opp.date}</p>
       <p class="muted">${opp.summary}</p>
       <div class="card-actions">
-        <button class="btn ${isSaved ? "btn-reserved" : ""}" data-action="save" data-id="${opp.id}">
-          ${isSaved ? "Saved ✓" : "Save"}
+        <button
+          class="btn bookmark-btn ${isSaved ? "is-saved" : ""}"
+          data-action="save"
+          data-id="${opp.id}"
+          aria-label="${isSaved ? "Remove bookmark" : "Bookmark opportunity"}"
+          title="${isSaved ? "Saved" : "Save"}"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
         </button>
-        ${
-          canReserve
-            ? `<button class="btn ${isReserved ? "btn-reserved" : "btn-primary"}" data-action="reserve" data-id="${opp.id}">
-                ${reserveLabel}
-              </button>`
-            : ""
-        }
-        ${
-          options.showRemoveReserved && isReserved
-            ? `<button class="btn btn-ghost" data-action="reserve" data-id="${opp.id}">Cancel Reservation</button>`
-            : ""
-        }
       </div>
     </article>
   `;
@@ -166,15 +151,8 @@ function renderInterests() {
 }
 
 function renderProfileLists() {
-  const reservedGrid = document.getElementById("reserved-list");
   const savedGrid = document.getElementById("saved-list");
-
-  const reservedItems = OPPORTUNITIES.filter((o) => state.reservedIds.includes(o.id));
   const savedItems = OPPORTUNITIES.filter((o) => state.savedIds.includes(o.id));
-
-  reservedGrid.innerHTML = reservedItems.length
-    ? reservedItems.map((o) => renderOpportunityCard(o, { showRemoveReserved: true })).join("")
-    : `<p class="empty-state">No hackathon or event reservations yet. Open Explore to reserve a spot.</p>`;
 
   savedGrid.innerHTML = savedItems.length
     ? savedItems.map((o) => renderOpportunityCard(o)).join("")
@@ -192,21 +170,6 @@ function toggleSave(id) {
   } else {
     state.savedIds.push(id);
     showToast(`Saved "${opp.title}"`);
-  }
-  saveState();
-  renderAll();
-}
-
-function toggleReserve(id) {
-  const opp = OPPORTUNITIES.find((o) => o.id === id);
-  if (!opp) return;
-
-  if (state.reservedIds.includes(id)) {
-    state.reservedIds = state.reservedIds.filter((x) => x !== id);
-    showToast(`Cancelled reservation for "${opp.title}"`);
-  } else {
-    state.reservedIds.push(id);
-    showToast(`Reservation confirmed for "${opp.title}"`);
   }
   saveState();
   renderAll();
@@ -270,11 +233,9 @@ document.addEventListener("click", (e) => {
     return;
   }
 
-  const actionBtn = e.target.closest("[data-action]");
+  const actionBtn = e.target.closest('[data-action="save"]');
   if (actionBtn) {
-    const { action, id } = actionBtn.dataset;
-    if (action === "save") toggleSave(id);
-    if (action === "reserve") toggleReserve(id);
+    toggleSave(actionBtn.dataset.id);
   }
 });
 
