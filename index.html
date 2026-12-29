@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Buddy | Student & Graduate Tech Hub</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" data-view="feed">
+        <span class="brand-dot"></span>
+        <span>Tech Buddy</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-btn active" data-view="feed">News Feed</button>
+        <button class="nav-btn" data-view="explore">Explore</button>
+        <button class="nav-btn" data-view="profile">
+          Profile
+          <span class="badge-count" id="saved-count-badge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- NEWS FEED VIEW -->
+    <section id="view-feed" class="view active">
+      <div class="hero">
+        <h1>Your hub for tech news &amp; student opportunities</h1>
+        <p>Stay ahead with the latest industry updates, filter STEM bursaries, internships, and reserve your spot at upcoming hackathons.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-jump="explore">Explore Opportunities</button>
+          <button class="btn btn-ghost" data-jump="profile">Customize Interests</button>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h2>Recent Tech News</h2>
+          <p class="muted" id="feed-subtitle">Showing all stories</p>
+        </div>
+      </div>
+
+      <div id="news-grid" class="grid grid-2"></div>
+    </section>
+
+    <!-- EXPLORE VIEW -->
+    <section id="view-explore" class="view">
+      <div class="section-header">
+        <div>
+          <h2>Explore Opportunities</h2>
+          <p class="muted">Filter hackathons, internships, learnerships, tech seminars, and STEM bursaries.</p>
+        </div>
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="explore-search"
+            placeholder="Search by title, org, or topic..."
+            aria-label="Search opportunities"
+          />
+        </div>
+      </div>
+
+      <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Opportunity categories">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="hackathon">Hackathons</button>
+        <button class="chip" data-filter="internship">Internships &amp; Learnerships</button>
+        <button class="chip" data-filter="seminar">Tech Seminars</button>
+        <button class="chip" data-filter="bursary">STEM Bursaries</button>
+      </div>
+
+      <div id="explore-grid" class="grid grid-2"></div>
+    </section>
+
+    <!-- PROFILE VIEW -->
+    <section id="view-profile" class="view">
+      <div class="profile-banner">
+        <div class="avatar">TB</div>
+        <div>
+          <h2>Student Profile</h2>
+          <p class="muted">Your interests personalize your news feed. Saved items and reservations are stored in your browser.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>My Interests</h3>
+        <p class="muted">Toggle topics to prioritize matching news stories on your feed.</p>
+        <div id="interests-container" class="interest-tags"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Reserved Hackathons &amp; Tech Events</h3>
+          <span class="pill" id="reserved-count">0</span>
+        </div>
+        <div id="reserved-list" class="grid grid-2"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Saved Opportunities</h3>
+          <span class="pill" id="saved-count">0</span>
+        </div>
+        <div id="saved-list" class="grid grid-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built by <strong>Onke Mali</strong> · Tech Buddy Demo Web App</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
