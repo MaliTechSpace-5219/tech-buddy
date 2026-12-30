@@ -69,14 +69,21 @@ function renderNewsFeed() {
   grid.innerHTML = ordered
     .map((item) => {
       const isMatch = state.interests.includes(item.category);
+      const imageMarkup = item.image
+        ? `<div class="card-media"><img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback');this.remove();" /></div>`
+        : "";
+
       return `
         <article class="card">
-          <div class="card-meta">
-            <span class="tag">${item.category}${isMatch ? " · Matched" : ""}</span>
-            <span>${item.source} · ${item.date} · ${item.readTime}</span>
+          ${imageMarkup}
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="tag">${item.category}${isMatch ? " · Matched" : ""}</span>
+              <span>${item.source} · ${item.date} · ${item.readTime}</span>
+            </div>
+            <h3>${item.title}</h3>
+            <p class="muted">${item.summary}</p>
           </div>
-          <h3>${item.title}</h3>
-          <p class="muted">${item.summary}</p>
         </article>
       `;
     })
@@ -86,28 +93,34 @@ function renderNewsFeed() {
 /* Opportunity Card Builder */
 function renderOpportunityCard(opp) {
   const isSaved = state.savedIds.includes(opp.id);
+  const imageMarkup = opp.image
+    ? `<div class="card-media"><img src="${opp.image}" alt="${opp.title}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback');this.remove();" /></div>`
+    : "";
 
   return `
     <article class="card">
-      <div class="card-meta">
-        <span class="tag">${opp.categoryLabel}</span>
-        <span>${opp.mode} · Deadline: ${opp.deadline}</span>
-      </div>
-      <h3>${opp.title}</h3>
-      <p class="muted"><strong>${opp.org}</strong> · ${opp.date}</p>
-      <p class="muted">${opp.summary}</p>
-      <div class="card-actions">
-        <button
-          class="btn bookmark-btn ${isSaved ? "is-saved" : ""}"
-          data-action="save"
-          data-id="${opp.id}"
-          aria-label="${isSaved ? "Remove bookmark" : "Bookmark opportunity"}"
-          title="${isSaved ? "Saved" : "Save"}"
-        >
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-          </svg>
-        </button>
+      ${imageMarkup}
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="tag">${opp.categoryLabel}</span>
+          <span>${opp.mode} · Deadline: ${opp.deadline}</span>
+        </div>
+        <h3>${opp.title}</h3>
+        <p class="muted"><strong>${opp.org}</strong> · ${opp.date}</p>
+        <p class="muted">${opp.summary}</p>
+        <div class="card-actions">
+          <button
+            class="btn bookmark-btn ${isSaved ? "is-saved" : ""}"
+            data-action="save"
+            data-id="${opp.id}"
+            aria-label="${isSaved ? "Remove bookmark" : "Bookmark opportunity"}"
+            title="${isSaved ? "Saved" : "Save"}"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </article>
   `;
